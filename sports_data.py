@@ -1463,7 +1463,9 @@ class SportsData:
     });
 
     function formatDate(dateStr) {
-        const d = new Date(dateStr);
+        // Parse as local date to avoid timezone shift
+        const parts = dateStr.split('-');
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
         return d.toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
     }
 
